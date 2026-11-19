@@ -1,0 +1,463 @@
+{
+  "vf_regression": {
+    "sample": "Apr-Sep months 2019-2026",
+    "n": 48,
+    "r2": 0.8198100464606147,
+    "vf_per_pp_solar_share": -0.028653901282249667,
+    "se": 0.00384702846611553,
+    "t": -7.448320576422052,
+    "vf_per_pp_wind_share": -0.007401561067814821,
+    "se_wind": 0.003259564620864678
+  },
+  "neg_classifier": {
+    "features": [
+      "solar_share",
+      "wind_share",
+      "load_gw",
+      "weekend",
+      "h01",
+      "h02",
+      "h03",
+      "h04",
+      "h05",
+      "h06",
+      "h07",
+      "h08",
+      "h09",
+      "h10",
+      "h11",
+      "h12",
+      "h13",
+      "h14",
+      "h15",
+      "h16",
+      "h17",
+      "h18",
+      "h19",
+      "h20",
+      "h21",
+      "h22",
+      "h23",
+      "res_share"
+    ],
+    "n_train": 43824,
+    "n_test": 25248,
+    "neg_rate_train": 0.02322928075940124,
+    "neg_rate_test": 0.05968789607097592,
+    "auc_test": 0.9690626171557707,
+    "brier_test": 0.03909378439692648,
+    "brier_test_climatology": 0.0574544817640337,
+    "predicted_neg_hours_test": 2221.841220623716,
+    "actual_neg_hours_test": 1507,
+    "coef_std": {
+      "solar_share": 0.8667,
+      "wind_share": 1.5144,
+      "load_gw": -0.8157,
+      "weekend": 0.1961,
+      "h01": -0.0026,
+      "h02": 0.0395,
+      "h03": 0.0852,
+      "h04": 0.1203,
+      "h05": 0.0809,
+      "h06": 0.1,
+      "h07": 0.112,
+      "h08": 0.031,
+      "h09": 0.0407,
+      "h10": 0.0845,
+      "h11": 0.0686,
+      "h12": 0.0832,
+      "h13": 0.1411,
+      "h14": 0.164,
+      "h15": 0.1898,
+      "h16": 0.1717,
+      "h17": 0.1229,
+      "h18": 0.0646,
+      "h19": -0.0212,
+      "h20": -0.0338,
+      "h21": -0.1434,
+      "h22": -0.359,
+      "h23": -0.1978,
+      "res_share": 2.0122
+    },
+    "brier_skill_vs_train_rate": 0.31956945399864267,
+    "auc_test_no_res": 0.9010973375668472,
+    "brier_test_no_res": 0.047262709252665284
+  },
+  "window": {
+    "start": "2018-12-31 23:00:00+00:00",
+    "end": "2026-11-17 22:00:00+00:00",
+    "hours": 69072
+  },
+  "yearly": {
+    "2019": {
+      "baseload": 37.66660045662101,
+      "solar_capture": 34.95749830521458,
+      "solar_vf": 0.9280768076076739,
+      "wind_vf": 0.8707191964513428,
+      "neg_hours": 211,
+      "solar_share_load": 0.08377180839460521,
+      "solar_gen_in_neg_hours_share": 0.03173346236676455
+    },
+    "2020": {
+      "baseload": 30.470714936247724,
+      "solar_capture": 24.56330064484527,
+      "solar_vf": 0.8061281363511744,
+      "wind_vf": 0.8286998420602704,
+      "neg_hours": 298,
+      "solar_share_load": 0.09363754083411066,
+      "solar_gen_in_neg_hours_share": 0.06450720074523425
+    },
+    "2021": {
+      "baseload": 96.84991780821917,
+      "solar_capture": 75.99165497196718,
+      "solar_vf": 0.784633138485928,
+      "wind_vf": 0.8588719633748377,
+      "neg_hours": 139,
+      "solar_share_load": 0.08979569431824172,
+      "solar_gen_in_neg_hours_share": 0.041911692215109
+    },
+    "2022": {
+      "baseload": 235.4461426940639,
+      "solar_capture": 220.98506483696602,
+      "solar_vf": 0.9385801028989953,
+      "wind_vf": 0.7373985018715697,
+      "neg_hours": 69,
+      "solar_share_load": 0.11264380805339352,
+      "solar_gen_in_neg_hours_share": 0.015855021885322965
+    },
+    "2023": {
+      "baseload": 95.17545205479452,
+      "solar_capture": 72.2468316023099,
+      "solar_vf": 0.7590910265465918,
+      "wind_vf": 0.8385440776091547,
+      "neg_hours": 301,
+      "solar_share_load": 0.11760311434914623,
+      "solar_gen_in_neg_hours_share": 0.0830065393107351
+    },
+    "2024": {
+      "baseload": 78.51203324225865,
+      "solar_capture": 46.476020856903794,
+      "solar_vf": 0.5919604796566184,
+      "wind_vf": 0.8384976628606344,
+      "neg_hours": 457,
+      "solar_share_load": 0.128263258874657,
+      "solar_gen_in_neg_hours_share": 0.18281573780108673
+    },
+    "2025": {
+      "baseload": 89.32172260273973,
+      "solar_capture": 46.065326430348804,
+      "solar_vf": 0.5157236681968767,
+      "wind_vf": 0.8834659949128987,
+      "neg_hours": 576,
+      "solar_share_load": 0.15053848303139547,
+      "solar_gen_in_neg_hours_share": 0.24231113656278366
+    },
+    "2026": {
+      "baseload": 120.95586545950157,
+      "solar_capture": 64.6226930044576,
+      "solar_vf": 0.5342667158716216,
+      "wind_vf": 0.8888084025992856,
+      "neg_hours": 474,
+      "solar_share_load": 0.2017096709503562,
+      "solar_gen_in_neg_hours_share": 0.21192978683158614
+    }
+  },
+  "pv_assumed_yield_kwh_per_kwp": 950.0,
+  "cabinet_eur_per_kwh_nrel": 178.49223946784923,
+  "system4h_eur_per_kwh_nrel": 284.5528455284553,
+  "rate": 0.07,
+  "life_years": 15,
+  "fixed_om_share": 0.04,
+  "breakeven": [
+    {
+      "config": "0.25 kW x 2 h",
+      "policy": "pf",
+      "period": "2019-2023",
+      "uplift_eur_per_kwp_yr": 7.259273486458736,
+      "uplift_eur_per_kw_bess_yr": 29.037093945834943,
+      "breakeven_capex_eur_per_kwh": 96.92301711023893
+    },
+    {
+      "config": "0.25 kW x 2 h",
+      "policy": "pf",
+      "period": "2024-2026YTD",
+      "uplift_eur_per_kwp_yr": 15.544776738517186,
+      "uplift_eur_per_kw_bess_yr": 62.17910695406874,
+      "breakeven_capex_eur_per_kwh": 207.54785786933166
+    },
+    {
+      "config": "0.25 kW x 2 h",
+      "policy": "pf",
+      "period": "2025",
+      "uplift_eur_per_kwp_yr": 15.073854884430084,
+      "uplift_eur_per_kw_bess_yr": 60.295419537720335,
+      "breakeven_capex_eur_per_kwh": 201.26029107543536
+    },
+    {
+      "config": "0.25 kW x 2 h",
+      "policy": "naive",
+      "period": "2019-2023",
+      "uplift_eur_per_kwp_yr": 6.0222996657048515,
+      "uplift_eur_per_kw_bess_yr": 24.089198662819406,
+      "breakeven_capex_eur_per_kwh": 80.40742019582478
+    },
+    {
+      "config": "0.25 kW x 2 h",
+      "policy": "naive",
+      "period": "2024-2026YTD",
+      "uplift_eur_per_kwp_yr": 14.007215759694132,
+      "uplift_eur_per_kw_bess_yr": 56.02886303877653,
+      "breakeven_capex_eur_per_kwh": 187.01893726364156
+    },
+    {
+      "config": "0.25 kW x 2 h",
+      "policy": "naive",
+      "period": "2025",
+      "uplift_eur_per_kwp_yr": 13.49851828764912,
+      "uplift_eur_per_kw_bess_yr": 53.99407315059648,
+      "breakeven_capex_eur_per_kwh": 180.22700500224855
+    },
+    {
+      "config": "0.5 kW x 2 h",
+      "policy": "pf",
+      "period": "2019-2023",
+      "uplift_eur_per_kwp_yr": 13.781893724997056,
+      "uplift_eur_per_kw_bess_yr": 27.563787449994113,
+      "breakeven_capex_eur_per_kwh": 92.00526222156525
+    },
+    {
+      "config": "0.5 kW x 2 h",
+      "policy": "pf",
+      "period": "2024-2026YTD",
+      "uplift_eur_per_kwp_yr": 29.89966280982611,
+      "uplift_eur_per_kw_bess_yr": 59.79932561965222,
+      "breakeven_capex_eur_per_kwh": 199.60437745684482
+    },
+    {
+      "config": "0.5 kW x 2 h",
+      "policy": "pf",
+      "period": "2025",
+      "uplift_eur_per_kwp_yr": 28.912343219300027,
+      "uplift_eur_per_kw_bess_yr": 57.824686438600054,
+      "breakeven_capex_eur_per_kwh": 193.01322245046995
+    },
+    {
+      "config": "0.5 kW x 2 h",
+      "policy": "naive",
+      "period": "2019-2023",
+      "uplift_eur_per_kwp_yr": 11.794210654125298,
+      "uplift_eur_per_kw_bess_yr": 23.588421308250595,
+      "breakeven_capex_eur_per_kwh": 78.73587371821127
+    },
+    {
+      "config": "0.5 kW x 2 h",
+      "policy": "naive",
+      "period": "2024-2026YTD",
+      "uplift_eur_per_kwp_yr": 27.419708547847176,
+      "uplift_eur_per_kw_bess_yr": 54.83941709569435,
+      "breakeven_capex_eur_per_kwh": 183.04868150360898
+    },
+    {
+      "config": "0.5 kW x 2 h",
+      "policy": "naive",
+      "period": "2025",
+      "uplift_eur_per_kwp_yr": 26.47026513273559,
+      "uplift_eur_per_kw_bess_yr": 52.94053026547118,
+      "breakeven_capex_eur_per_kwh": 176.7103805331523
+    },
+    {
+      "config": "0.25 kW x 4 h",
+      "policy": "pf",
+      "period": "2019-2023",
+      "uplift_eur_per_kwp_yr": 11.46490083414526,
+      "uplift_eur_per_kw_bess_yr": 45.85960333658104,
+      "breakeven_capex_eur_per_kwh": 76.53746492592418
+    },
+    {
+      "config": "0.25 kW x 4 h",
+      "policy": "pf",
+      "period": "2024-2026YTD",
+      "uplift_eur_per_kwp_yr": 25.534248868152684,
+      "uplift_eur_per_kw_bess_yr": 102.13699547261074,
+      "breakeven_capex_eur_per_kwh": 170.4617166278138
+    },
+    {
+      "config": "0.25 kW x 4 h",
+      "policy": "pf",
+      "period": "2025",
+      "uplift_eur_per_kwp_yr": 24.485337378594153,
+      "uplift_eur_per_kw_bess_yr": 97.94134951437661,
+      "breakeven_capex_eur_per_kwh": 163.45938599243763
+    },
+    {
+      "config": "0.25 kW x 4 h",
+      "policy": "naive",
+      "period": "2019-2023",
+      "uplift_eur_per_kwp_yr": 9.642921421587436,
+      "uplift_eur_per_kw_bess_yr": 38.571685686349745,
+      "breakeven_capex_eur_per_kwh": 64.3742820600868
+    },
+    {
+      "config": "0.25 kW x 4 h",
+      "policy": "naive",
+      "period": "2024-2026YTD",
+      "uplift_eur_per_kwp_yr": 23.871360939642354,
+      "uplift_eur_per_kw_bess_yr": 95.48544375856942,
+      "breakeven_capex_eur_per_kwh": 159.36059780042268
+    },
+    {
+      "config": "0.25 kW x 4 h",
+      "policy": "naive",
+      "period": "2025",
+      "uplift_eur_per_kwp_yr": 22.939438647057514,
+      "uplift_eur_per_kw_bess_yr": 91.75775458823006,
+      "breakeven_capex_eur_per_kwh": 153.13926446189348
+    },
+    {
+      "config": "0.5 kW x 4 h",
+      "policy": "pf",
+      "period": "2019-2023",
+      "uplift_eur_per_kwp_yr": 20.74177011196338,
+      "uplift_eur_per_kw_bess_yr": 41.48354022392676,
+      "breakeven_capex_eur_per_kwh": 69.23402676619548
+    },
+    {
+      "config": "0.5 kW x 4 h",
+      "policy": "pf",
+      "period": "2024-2026YTD",
+      "uplift_eur_per_kwp_yr": 47.301314064590734,
+      "uplift_eur_per_kw_bess_yr": 94.60262812918147,
+      "breakeven_capex_eur_per_kwh": 157.88722111693008
+    },
+    {
+      "config": "0.5 kW x 4 h",
+      "policy": "pf",
+      "period": "2025",
+      "uplift_eur_per_kwp_yr": 45.23224600665067,
+      "uplift_eur_per_kw_bess_yr": 90.46449201330134,
+      "breakeven_capex_eur_per_kwh": 150.98087163319536
+    },
+    {
+      "config": "0.5 kW x 4 h",
+      "policy": "naive",
+      "period": "2019-2023",
+      "uplift_eur_per_kwp_yr": 17.943528306743723,
+      "uplift_eur_per_kw_bess_yr": 35.887056613487445,
+      "breakeven_capex_eur_per_kwh": 59.89376568938778
+    },
+    {
+      "config": "0.5 kW x 4 h",
+      "policy": "naive",
+      "period": "2024-2026YTD",
+      "uplift_eur_per_kwp_yr": 44.80638846730189,
+      "uplift_eur_per_kw_bess_yr": 89.61277693460379,
+      "breakeven_capex_eur_per_kwh": 149.5594002679885
+    },
+    {
+      "config": "0.5 kW x 4 h",
+      "policy": "naive",
+      "period": "2025",
+      "uplift_eur_per_kwp_yr": 43.11113906839405,
+      "uplift_eur_per_kw_bess_yr": 86.2222781367881,
+      "breakeven_capex_eur_per_kwh": 143.9008213894353
+    }
+  ],
+  "capture_by_policy": {
+    "2019": {
+      "curtail": 35.84995828301233,
+      "must_run": 34.95850444872486,
+      "naive:0.25 kW x 2 h": 37.066732246726374,
+      "naive:0.25 kW x 4 h": 37.625489692705976,
+      "naive:0.5 kW x 2 h": 38.24513387758784,
+      "naive:0.5 kW x 4 h": 39.19398731837174,
+      "pf:0.25 kW x 2 h": 37.645307467763146,
+      "pf:0.25 kW x 4 h": 38.52751562938577,
+      "pf:0.5 kW x 2 h": 39.21177217478167,
+      "pf:0.5 kW x 4 h": 40.61468176428558
+    },
+    "2020": {
+      "curtail": 26.094923163684623,
+      "must_run": 24.403844171800554,
+      "naive:0.25 kW x 2 h": 27.786839209344798,
+      "naive:0.25 kW x 4 h": 28.67766379700183,
+      "naive:0.5 kW x 2 h": 29.42052348780449,
+      "naive:0.5 kW x 4 h": 30.989357612225376,
+      "pf:0.25 kW x 2 h": 28.35599081986713,
+      "pf:0.25 kW x 4 h": 29.52080555746502,
+      "pf:0.5 kW x 2 h": 30.336301086638098,
+      "pf:0.5 kW x 4 h": 32.276019327587605
+    },
+    "2021": {
+      "curtail": 76.21597218128284,
+      "must_run": 75.30498568428202,
+      "naive:0.25 kW x 2 h": 80.25189825580178,
+      "naive:0.25 kW x 4 h": 82.3953298636505,
+      "naive:0.5 kW x 2 h": 84.09268183035272,
+      "naive:0.5 kW x 4 h": 87.5029746264444,
+      "pf:0.25 kW x 2 h": 81.60540041490938,
+      "pf:0.25 kW x 4 h": 84.32152346374532,
+      "pf:0.5 kW x 2 h": 86.19942481975039,
+      "pf:0.5 kW x 4 h": 90.36271865094074
+    },
+    "2022": {
+      "curtail": 220.05239299088998,
+      "must_run": 219.99844700024508,
+      "naive:0.25 kW x 2 h": 236.051800384534,
+      "naive:0.25 kW x 4 h": 245.87084310012415,
+      "naive:0.5 kW x 2 h": 251.3938308037143,
+      "naive:0.5 kW x 4 h": 268.12799215928305,
+      "pf:0.25 kW x 2 h": 238.64950394272108,
+      "pf:0.25 kW x 4 h": 249.98473117528118,
+      "pf:0.5 kW x 2 h": 255.60568829442076,
+      "pf:0.5 kW x 4 h": 274.67504600384
+    },
+    "2023": {
+      "curtail": 74.42432950596081,
+      "must_run": 72.54307640830316,
+      "naive:0.25 kW x 2 h": 83.18634429461305,
+      "naive:0.25 kW x 4 h": 88.83019191586695,
+      "naive:0.5 kW x 2 h": 91.56992327798405,
+      "naive:0.5 kW x 4 h": 101.27261131174212,
+      "pf:0.25 kW x 2 h": 84.588076039879,
+      "pf:0.25 kW x 4 h": 90.62458363655992,
+      "pf:0.5 kW x 2 h": 93.82067251238206,
+      "pf:0.5 kW x 4 h": 103.87632149377336
+    },
+    "2024": {
+      "curtail": 49.082792001610095,
+      "must_run": 46.273845017445424,
+      "naive:0.25 kW x 2 h": 60.779914535197925,
+      "naive:0.25 kW x 4 h": 68.123449050943,
+      "naive:0.5 kW x 2 h": 71.72356390974791,
+      "naive:0.5 kW x 4 h": 84.43655277827673,
+      "pf:0.25 kW x 2 h": 62.447886017162084,
+      "pf:0.25 kW x 4 h": 70.02093338831216,
+      "pf:0.5 kW x 2 h": 74.38771879224309,
+      "pf:0.5 kW x 4 h": 87.46828318851225
+    },
+    "2025": {
+      "curtail": 49.30543627173329,
+      "must_run": 45.96449055023908,
+      "naive:0.25 kW x 2 h": 63.51440289031131,
+      "naive:0.25 kW x 4 h": 73.45221379495173,
+      "naive:0.5 kW x 2 h": 77.16887325356022,
+      "naive:0.5 kW x 4 h": 94.6855826595165,
+      "pf:0.25 kW x 2 h": 65.17265193955443,
+      "pf:0.25 kW x 4 h": 75.07947561762188,
+      "pf:0.5 kW x 2 h": 79.73948176573333,
+      "pf:0.5 kW x 4 h": 96.91832680504979
+    },
+    "2026": {
+      "curtail": 68.19866608477311,
+      "must_run": 64.10947783063182,
+      "naive:0.25 kW x 2 h": 86.52588985795714,
+      "naive:0.25 kW x 4 h": 100.39447658477658,
+      "naive:0.5 kW x 2 h": 104.28301050379945,
+      "naive:0.5 kW x 4 h": 128.95861723811865,
+      "pf:0.25 kW x 2 h": 88.055125049349,
+      "pf:0.25 kW x 4 h": 102.1209554621383,
+      "pf:0.5 kW x 2 h": 106.87968162064358,
+      "pf:0.5 kW x 4 h": 131.57285509484097
+    }
+  }
+}
