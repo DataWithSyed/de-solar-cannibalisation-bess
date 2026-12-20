@@ -55,6 +55,34 @@ merchant (unsubsidised) PV plant the questions are:
 
 ![BESS value](figures/02_bess_value.png)
 
+## Seasonal decomposition of the battery uplift (added 20 Dec 2026)
+
+`scripts/seasonal_decomposition.py` (module `src/solarcap/seasonal.py`) splits the ex-ante battery uplift over the
+`curtail` policy by calendar month, using the committed daily dispatch results (`results/pv_bess_daily.csv.gz`).
+The 95 % CIs come from a 7-day moving-block bootstrap of the daily uplift (2,000 resamples), which allows for
+weather autocorrelation. Values are € per kWp per average calendar month. 2026 runs only to 17 Nov.
+
+| 0.5 kW battery, ex-ante | 2 h, 2019–23 | 2 h, 2024–26 | 4 h, 2019–23 | 4 h, 2024–26 |
+|---|---|---|---|---|
+| Sum of monthly uplift (€/kWp/yr) | 11.79 | 27.26 | 17.94 | 44.46 |
+| Share earned Apr–Sep | 73.8 % | 75.5 % | 77.4 % | 79.9 % |
+| Best month (€/kWp, 95 % CI) | Sep 2.01 (1.30–2.81) | Sep 4.00 (3.28–4.50) | Sep 2.84 (1.79–4.04) | Jun 6.59 (5.37–7.89) |
+| Dec + Jan uplift (€/kWp) | −0.04 | 0.36 | −0.04 | 0.38 |
+
+* About **three quarters of the uplift is earned April–September**, and this share has grown since 2024. The 4-h
+  battery is the most concentrated, at 80 %. Since 2024 its revenue peak has moved to June, the month with the most negative midday hours.
+* **Winter adds almost nothing.** Dec + Jan bring under 0.4 €/kWp in 2024–26. In 2019–23 they were slightly negative,
+  because the naive schedule lost money on those days. Winter cannot pay for a PV-charged battery.
+* **The naive ex-ante schedule works well in the months that matter.** In 2024–26 it keeps up to 96–97 % of the
+  perfect-foresight uplift in spring (Mar for 2 h, May for 4 h). In December it keeps only 26 %, but December uplift is tiny anyway.
+* The monthly sums agree with the annual figures above (27.4 and 44.8 €/kWp/yr). The small differences come from
+  averaging per calendar month instead of per year.
+
+![Seasonal uplift](figures/03_seasonal_uplift.png)
+
+Outputs: `results/seasonal_uplift.csv` and `results/seasonal_key_numbers.json`. Run
+`python scripts/seasonal_decomposition.py` after `run_analysis.py`.
+
 ## Method
 
 * **Data** (`src/solarcap/data.py`, `scripts/fetch_data.py`): Energy-Charts API (Fraunhofer ISE). The endpoints
@@ -89,7 +117,8 @@ merchant (unsubsidised) PV plant the questions are:
 pip install -r requirements.txt
 python scripts/fetch_data.py            # ~190 monthly API calls, ~10 min; writes data/cache/
 python scripts/run_analysis.py          # ~1 min; writes results/ and figures/
-python -m pytest -q                     # 10 tests
+python scripts/seasonal_decomposition.py  # seconds; seasonal split + figure 03
+python -m pytest -q                     # 13 tests
 ```
 
 ## Results files

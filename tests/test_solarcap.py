@@ -123,3 +123,32 @@ def test_yearly_table_counts_negative_hours():
                        "wind_mw": 500.0, "load_mw": 50_000.0, "solar_dc_gw": 100.0}, index=idx)
     t = yearly_table(df)
     assert int(t.neg_hours.sum()) == 10
+
+# --- seasonal decomposition -------------------------------------------------
+from solarcap.seasonal import block_bootstrap_mean, daily_uplift, monthly_decomposition, season_shares  # noqa: E402
+
+
+def test_daily_uplift_is_policy_minus_curtail():
+    d = pd.DataFrame({"day": ["2024-06-01"] * 2 + ["2024-06-02"] * 2,
+                      "policy": ["curtail", "naive:x", "curtail", "naive:x"],
+                      "revenue": [1.0, 1.5, 2.0, 1.8]})
+    u = daily_uplift(d, "naive:x")
+    assert list(u.round(6)) == [0.5, -0.2]
+
+
+def test_block_bootstrap_constant_and_coverage():
+    m, lo, hi = block_bootstrap_mean(np.full(30, 2.0))
+    assert m == lo == hi == pytest.approx(2.0)
+    x = np.random.default_rng(1).normal(5.0, 1.0, 400)
+    m, lo, hi = block_bootstrap_mean(x, block=7, n_boot=1000)
+    assert lo < m < hi and lo < 5.0 < hi and hi - lo < 0.5
+
+
+def test_monthly_decomposition_shares_sum_to_one():
+    idx = pd.date_range("2024-01-01", "2024-12-31", freq="D")
+    u = pd.Series(np.where(idx.month.isin(range(4, 10)), 0.3, 0.1), index=idx)
+    df = monthly_decomposition(u, n_boot=200)
+    assert len(df) == 12 and df.share_of_annual.sum() == pytest.approx(1.0)
+    assert df.loc[df.month == 6, "eur_per_kwp_month"].item() == pytest.approx(9.0)
+    s = season_shares(df)
+    assert s["Apr-Sep"] + s["Oct-Mar"] == pytest.approx(1.0) and s["Apr-Sep"] > 0.7
