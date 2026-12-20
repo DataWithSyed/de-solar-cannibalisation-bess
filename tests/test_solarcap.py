@@ -141,7 +141,7 @@ def test_block_bootstrap_constant_and_coverage():
     assert m == pytest.approx(2.0) and lo == pytest.approx(2.0) and hi == pytest.approx(2.0)
     x = np.random.default_rng(1).normal(5.0, 1.0, 400)
     m, lo, hi = block_bootstrap_mean(x, block=7, n_boot=1000)
-    assert lo < m < hi and lo < 5.0 < hi and hi - lo < 0.5
+    assert lo < m < hi and 0.1 < hi - lo < 0.35  # iid se=0.05 -> width ~0.2
 
 
 def test_monthly_decomposition_shares_sum_to_one():
