@@ -138,7 +138,7 @@ def test_daily_uplift_is_policy_minus_curtail():
 
 def test_block_bootstrap_constant_and_coverage():
     m, lo, hi = block_bootstrap_mean(np.full(30, 2.0))
-    assert m == lo == hi == pytest.approx(2.0)
+    assert m == pytest.approx(2.0) and lo == pytest.approx(2.0) and hi == pytest.approx(2.0)
     x = np.random.default_rng(1).normal(5.0, 1.0, 400)
     m, lo, hi = block_bootstrap_mean(x, block=7, n_boot=1000)
     assert lo < m < hi and lo < 5.0 < hi and hi - lo < 0.5
